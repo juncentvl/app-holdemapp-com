@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一份关于德州扑克app的资料笔记</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fbf7f0;
+      font-family: "Noto Serif SC", "Source Han Serif CN", Georgia, "Times New Roman", serif;
+      color: #3d341f;
+      line-height: 1.75;
+      padding: 2rem 1.2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wrapper {
+      max-width: 820px;
+      width: 100%;
+      background: #fffcf7;
+      padding: 3rem 2.2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+      border: 1px solid #ede6da;
+    }
+
+    /* 米白背景上的细腻纹理感 */
+    .wrapper p, .wrapper li, .wrapper blockquote {
+      letter-spacing: 0.02em;
+    }
+
+    /* 开场短句——类似手记的第一行 */
+    .opener {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #9b8b75;
+      border-left: 3px solid #dac9b4;
+      padding-left: 1.2rem;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #2b241a;
+      line-height: 1.3;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #9b8e7a;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px dashed #e2d7c9;
+      padding-bottom: 0.8rem;
+    }
+
+    /* 承接段落：资料整理者的口吻 */
+    .intro {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .intro a {
+      color: #7d6b52;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #d4c5b2;
+      font-weight: 500;
+    }
+
+    .intro a:hover {
+      color: #4b3d2b;
+      text-decoration-color: #7d6b52;
+    }
+
+    /* 引用块 / 提示框——用作索引笔记 */
+    blockquote {
+      background: #f6f0e8;
+      border-left: 5px solid #cbbaa4;
+      padding: 1.2rem 1.6rem;
+      margin: 1.8rem 0;
+      border-radius: 0 12px 12px 0;
+      color: #4f4433;
+      font-size: 0.95rem;
+    }
+
+    blockquote strong {
+      color: #2b241a;
+    }
+
+    .info-box {
+      background: #f3ede4;
+      border-radius: 14px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0;
+      border: 1px solid #e2d7c7;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .info-box p {
+      margin-bottom: 0.4rem;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 特点列表 —— 用简洁的段落式列表，更像笔记 */
+    .feature-list {
+      list-style: none;
+      margin: 1.6rem 0 2rem;
+    }
+
+    .feature-list li {
+      padding: 0.7rem 0 0.7rem 1.6rem;
+      position: relative;
+      border-bottom: 1px solid #efe9e0;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #b7a48b;
+    }
+
+    /* 情景描述（自然带出） */
+    .scene-note {
+      background: #fffcf7;
+      border: 1px solid #e7ddd0;
+      border-radius: 16px;
+      padding: 1.3rem 1.6rem;
+      margin: 1.8rem 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .scene-note em {
+      color: #7a674e;
+      font-style: italic;
+    }
+
+    /* FAQ 摘要风格 — 用轻量问答 */
+    .faq-mini {
+      margin: 2rem 0 1.5rem;
+    }
+
+    .faq-item {
+      border-bottom: 1px dashed #e3d9cc;
+      padding: 0.9rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #3d341f;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-a {
+      font-size: 0.95rem;
+      color: #6a5f4d;
+      padding-left: 0.5rem;
+    }
+
+    /* 温和结尾 */
+    .closing {
+      margin-top: 2.6rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e7ddd0;
+      font-size: 0.95rem;
+      color: #7f715b;
+      text-align: right;
+    }
+
+    .closing span {
+      display: inline-block;
+      background: #f3ede4;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #5b4d37;
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .wrapper {
+        padding: 2rem 1.2rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .opener {
+        font-size: 1rem;
+      }
+
+      blockquote {
+        padding: 1rem 1.2rem;
+      }
+
+      .info-box {
+        padding: 1rem 1.2rem;
+      }
+
+      .feature-list li {
+        padding-left: 1.2rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 1rem 0.6rem;
+      }
+
+      .wrapper {
+        padding: 1.5rem 0.8rem;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- 开场短句 -->
+    <div class="opener">
+      记录一些关于牌桌之外的信息碎片。
+    </div>
+
+    <!-- 标题 + 副标题（透露资料整理视角） -->
+    <h1>德州扑克app · 信息索引笔记</h1>
+    <div class="subhead">一份来自资料整理者的个人归档 | 2025</div>
+
+    <!-- 承接段落：资料整理与索引的角度展开 -->
+    <div class="intro">
+      开始留意到 <a href="https://app-holdemapp.com" style="text-decoration:underline;">德州扑克app</a> 这个名称，是在一次随手翻查移动端扑克工具的时候。当时为了理清不同平台之间的规则差异，建了一个简单的分类文件夹。后来发现，光是基础规则、牌型概率、手牌范围这些条目，就足够写满好几页笔记。与其说是整理攻略，不如说是在做一种围绕「<strong>德州扑克app</strong>」这个关键词的资料归拢——把零散的教程、术语表和常见问题收拢到一处，方便自己随时查阅。
+    </div>
+
+    <!-- 引用块——像是从笔记本里摘出来的注释 -->
+    <blockquote>
+      <strong>笔记备忘：</strong> 从几个公开信息源看，<a href="https://app-holdemapp.com">德州扑克app</a> 相关的资料集中在基础规则说明、位置策略和底池计算这几类。但很多详细内容需要实际使用才能验证，这里仅做索引记录，不构成推荐或评价。
+    </blockquote>
+
+    <!-- 特点列表（从资料归类角度） -->
+    <ul class="feature-list">
+      <li><strong>规则说明类：</strong> 翻牌前、翻牌、转牌、河牌各阶段的标准流程，以及不同变种的差异（如无限注、有限注）。</li>
+      <li><strong>概率与统计：</strong> 常见听牌概率、outs 计算、底池赔率速查——这类信息通常以表格形式出现，适合打印或截图保存。</li>
+      <li><strong>手牌范围参考：</strong> 不同位置建议的起手牌范围（如 UTG、BTN），很多资料会附带位置示意图。</li>
+      <li><strong>术语与概念：</strong> 从“check-raise”到“ blocker”，从“c-bet”到“ ICM”——整理术语表是熟悉游戏逻辑的捷径。</li>
+      <li><strong>常见误区提醒：</strong> 比如高估同花连牌的价值、忽略位置因素、过度游戏小对子等——这类归纳对新手和老手都有参考意义。</li>
+    </ul>
+
+    <!-- 提示框——做资料整理时自然会留的备注 -->
+    <div class="info-box">
+      <p>📎 资料整理提示：</p>
+      <p>在网上搜索「<a href="https://app-holdemapp.com">德州扑克app</a>」相关条目时，建议优先看那些有详细牌例和图表的内容。很多教程只是罗列规则，缺少具体情境，而真正有帮助的资料会告诉你“为什么在这个位置要这样打”。</p>
+    </div>
+
+    <!-- 情景描述：自然带出使用场景，但保持笔记语气 -->
+    <div class="scene-note">
+      <em>一个常见的情景：</em> 周末晚上朋友聚会，有人拿出手机想一起试试线上扑克。这时候如果有人提前整理过一份简明规则摘要，气氛会从容很多。我自己的做法是，把<a href="https://app-holdemapp.com">德州扑克app</a>相关的基础流程和牌型强弱顺序放在一个文档里，随时可以调出来看——不用临时去翻论坛或者视频。
+    </div>
+
+    <!-- FAQ 摘要（轻量问答，2-3条） -->
+    <div class="faq-mini">
+      <div class="faq-item">
+        <div class="faq-q">Q：资料里经常提到“位置”，为什么这么重要？</div>
+        <div class="faq-a">A：位置决定了你在每一轮下注中是先行动还是后行动。后位能看到前面玩家的动作，信息更多，所以通常被认为更有优势。大多数教程都会强调这一点。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q：底池赔率必须用公式算吗？</div>
+        <div class="faq-a">A：不一定。很多资料会给出简化版对照表，比如“听同花时，底池赔率只要不低于 4:1 就可以跟注”。但想深入理解的话，学一下基本计算会更有帮助。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q：资料里提到的“范围”是指什么？</div>
+        <div class="faq-a">A：指的是一个玩家在特定情况下可能持有的所有手牌组合，而不是某一手具体的牌。阅读范围图表是整理资料时经常遇到的内容。</div>
+      </div>
+    </div>
+
+    <!-- 温和结尾：回到资料整理者的语气 -->
+    <div class="closing">
+      <span>以上是本次索引笔记的全部内容</span>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem;">整理工作还在继续。如果有新的可靠信息源，会再补充到这份记录里。祝翻阅愉快。</p>
+    </div>
+  </div>
+</body>
+</html>

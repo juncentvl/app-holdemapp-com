@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://juncentvl.github.io/app-holdemapp-com/sitemap.xml
